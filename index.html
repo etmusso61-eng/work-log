@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>작업일지 사진 → 민원처리대장</title>
+<meta name="theme-color" content="#22314a">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#22314a;--paper:#f1ede3;--raised:#fbf9f4;--ink:#24262b;--soft:#5b5e66;--line:#d9d2c1;--amber:#c17f2a;--amber-s:#f2e2c6;--moss:#46705a;--moss-s:#dde8e0;--brick:#a1493a;--brick-s:#f0dcd7;color-scheme:light}
+:root[data-theme=dark]{--navy:#1a2334;--paper:#1c1c1a;--raised:#262622;--ink:#ece7db;--soft:#b7b2a3;--line:#3a382f;--amber:#d99a45;--amber-s:#3a3020;--moss:#7cae93;--moss-s:#23352b;--brick:#d1786a;--brick-s:#3a2521;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0}body{background:var(--paper);color:var(--ink);font:15px/1.5 'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;min-height:100vh}
+h1,h2{font-family:'Noto Serif KR','Batang',serif;margin:0}button{font-family:inherit;cursor:pointer}
+.modebar{display:flex;gap:10px;flex-wrap:wrap;max-width:1100px;margin:0 auto 14px;padding-bottom:16px;border-bottom:1px solid #3a4863}.modebar button{background:transparent;border:1px solid #4a5a75;color:#dfe4ee;border-radius:99px;padding:9px 20px;font-size:14px;font-weight:600}.modebar button.active{background:var(--amber);border-color:var(--amber);color:#2a1c05}.modebar .cnt{background:var(--brick);color:#fff}
+header{background:var(--navy);color:#f2efe6;padding:18px clamp(14px,4vw,48px) 0}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+.eyebrow{font-size:12px;color:#cbd3c3;margin-bottom:6px}h1{font-size:clamp(20px,3vw,28px);font-weight:600;color:#fbf9f4}.sub{font-size:13px;color:#a9b3c4;margin-top:4px}
+.ghost{background:transparent;border:1px solid #4a5a75;color:#dfe4ee;border-radius:3px;padding:9px 14px;font-size:13px;font-weight:600}
+nav{max-width:1100px;margin:14px auto 0;display:flex;gap:2px;border-bottom:1px solid #3a4863;overflow-x:auto}
+nav button{background:none;border:none;color:#b8c0d1;padding:11px 15px;font-size:14px;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:#fbf9f4;border-bottom-color:var(--amber);font-weight:700}
+.cnt{display:inline-block;min-width:18px;padding:0 6px;margin-left:5px;border-radius:99px;background:var(--amber);color:#2a1c05;font-size:11px;font-weight:700;line-height:18px;text-align:center}
+#app{max-width:1100px;margin:0 auto;padding:0 clamp(12px,3vw,24px) 120px}
+section{display:none;padding-top:18px}section.on{display:block}
+.btn{font-family:inherit;font-size:13.5px;font-weight:600;border-radius:3px;padding:9px 13px;border:1px solid var(--line);background:transparent;color:var(--ink);white-space:nowrap}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
+.btn:disabled{opacity:.4;cursor:default}.btn.pri{background:var(--amber);border-color:var(--amber);color:#2a1c05}
+.btn.pri2{border-color:var(--moss);color:var(--moss)}.btn.danger{border-color:var(--brick);color:var(--brick)}.btn.sm{padding:5px 9px;font-size:12px}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin-bottom:16px}.card h2{font-size:16px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:block;font-size:11.5px;color:var(--soft);margin:2px 0 4px}
+input[type=text],input[type=month],input[type=date],select,textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink)}
+textarea{resize:vertical;min-height:54px}input[type=checkbox]{accent-color:var(--amber);width:18px;height:18px}
+.cap{display:flex;gap:8px;flex-wrap:wrap}.cap .big{flex:1;min-width:150px;padding:16px 10px;font-size:16px}
+.hint{font-size:12.5px;color:var(--soft);margin:8px 0 0}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.step{display:flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid var(--line);border-radius:99px;background:var(--raised);font-size:12.5px;color:var(--soft)}
+.step b{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--line);color:var(--ink);align-items:center;justify-content:center;font-size:11px}
+.step.done{color:var(--moss);border-color:var(--moss)}.step.done b{background:var(--moss);color:#fff}
+.step.now{color:var(--ink);border-color:var(--amber);font-weight:700}.step.now b{background:var(--amber);color:#2a1c05}
+.photo{display:grid;grid-template-columns:150px 1fr;gap:14px}@media(max-width:620px){.photo{grid-template-columns:1fr}}
+.thumb{width:100%;height:190px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:3px;background:#fff;cursor:zoom-in}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid var(--line);color:var(--soft)}
+.badge.run{color:var(--amber);border-color:var(--amber)}.badge.ok{color:var(--moss);border-color:var(--moss)}.badge.err{color:var(--brick);border-color:var(--brick)}
+.ent{border:1px solid var(--line);border-left:5px solid var(--moss);border-radius:3px;padding:10px;margin:10px 0;background:var(--paper)}
+.ent.b{border-left-color:var(--amber)}.ent .r{display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap}.ent .r>div{flex:1;min-width:130px}
+.miss{background:var(--amber-s)!important}.ent.cf{background:var(--moss-s);border-color:var(--moss)}.sum{font-weight:700}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}.bar .sp{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}th{background:var(--amber-s)}
+.tw{overflow-x:auto}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:4px;font-size:14px;max-width:90vw;display:none;z-index:50}
+dialog{border:1px solid var(--line);border-radius:4px;background:var(--raised);color:var(--ink);padding:0;width:min(96vw,900px)}dialog::backdrop{background:rgba(0,0,0,.55)}
+.zoom{max-height:70vh;overflow:auto;background:#777}.zoom img{display:block;width:100%;transform-origin:top left}
+.dh{display:flex;gap:8px;padding:10px;align-items:center;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="modebar" id="modebar" role="tablist" aria-label="업무 구분"></div>
+  <div class="row"><div>
+    <div class="eyebrow" id="hEye"></div>
+    <h1 id="hTit"></h1>
+    <div class="sub" id="hSub"></div>
+  </div><div><button class="ghost" id="btnTheme">테마</button></div></div>
+  <nav>
+    <button class="on" data-t="W">사진 작성<span class="cnt" id="cntW" hidden></span></button>
+    <button data-t="L">장부 조회</button>
+    <button data-t="K">기준정보</button>
+    <button data-t="G">사용 안내</button>
+  </nav>
+</header>
+
+<div id="app">
+<section id="secW" class="on">
+  <div class="steps" id="steps"></div>
+  <div class="card" id="cardAdd">
+    <h2>사진 추가</h2>
+    <div class="cap">
+      <button class="btn pri big" id="btnCam">📷 일지 촬영</button>
+      <button class="btn pri2 big" id="btnPick">🖼 사진 선택 (여러 장)</button>
+    </div>
+    <input type="file" id="fCam" accept="image/*" capture="environment" hidden>
+    <input type="file" id="fPick" accept="image/*" multiple hidden>
+    <p class="hint">양식 <b>전체가 화면에 들어오게</b>, 밝은 곳에서 위에서 똑바로 찍어 주세요. 여러 장은 차례대로 읽습니다.</p>
+    <p class="hint">💻 <b>PC</b>: 사진을 복사해 이 화면에서 <b>Ctrl+V</b> 하거나 파일을 끌어다 놓아도 됩니다.</p>
+  </div>
+  <div id="list"></div>
+</section>
+
+<section id="secL">
+  <div class="card">
+    <h2>장부 조회</h2>
+    <div class="grid"><div><label>월 탭</label><input type="month" id="lm"></div>
+    <div style="align-self:end"><button class="btn pri" id="btnLoad">불러오기</button></div></div>
+    <p class="hint">시트에 저장된 최근 행을 확인합니다. 수정은 구글시트에서 직접 하세요.</p>
+    <div class="tw" style="margin-top:10px"><table id="lt"></table></div>
+  </div>
+</section>
+
+<section id="secK">
+  <div class="card">
+    <h2>연결</h2>
+    <div class="grid">
+      <div style="grid-column:1/-1"><label>Apps Script 웹앱 URL</label><input type="text" id="kUrl" placeholder="https://script.google.com/macros/s/.../exec"></div>
+      
+    </div>
+    <div class="bar"><button class="btn pri" id="btnSaveK">저장</button><button class="btn" id="btnTest">연결 확인</button><span id="kMsg" class="hint"></span></div>
+  </div>
+  <div class="card">
+    <h2>입력 규칙</h2>
+    <div class="grid">
+      <div><label>위쪽 구역(청원관사)의 구분 코드</label><input type="text" id="kC1"></div>
+      <div><label>병영시설 구역의 구분 코드</label><input type="text" id="kC2"></div>
+      <div style="grid-column:1/-1"><label>작업자 목록 (쉼표로 구분) — 손글씨 인식 정확도를 높입니다</label><input type="text" id="kWk" placeholder="박,김,성,강,업체"></div>
+    </div>
+    <p class="hint">작업자 목록은 AI에게 힌트로 전달되고, 목록에 없는 이름은 확인 화면에서 노란색으로 표시됩니다.</p>
+  </div>
+</section>
+
+<section id="secG">
+  <div class="card"><h2>사용 순서</h2>
+    <p>① <b>일지 촬영</b>을 눌러 양식을 찍습니다. (여러 장 선택 가능)<br>② 잠시 기다리면 AI가 손글씨를 읽어 표로 보여줍니다.<br>③ <b>노란색 칸</b>과 사진을 비교해 틀린 글자를 고칩니다. 사진을 누르면 크게 볼 수 있습니다.<br>④ <b>시트에 저장</b>을 누르면 해당 월 탭 맨 아래에 추가됩니다.</p>
+    <p class="hint">처음 한 번 기준정보 탭에서 웹앱 URL을 입력하세요. 입력값은 이 기기에만 저장됩니다. 같은 사진을 두 번 저장하지 않도록 저장 후에는 목록에서 '저장됨'으로 잠깁니다.</p></div>
+</section>
+</div>
+
+<dialog id="dz"><div class="dh"><button class="btn sm" id="zi">＋ 확대</button><button class="btn sm" id="zo">－ 축소</button><span style="flex:1"></span><button class="btn sm" id="zc">닫기</button></div><div class="zoom"><img id="zimg" alt="일지 사진"></div></dialog>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const LS={g(k,d=''){try{return localStorage.getItem(k)??d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const DEFAULT_URL='https://script.google.com/macros/s/AKfycbxlgDi50g5KxjvGXNmSY_cKn4U5yIOhZke0ux99D5D2wcNb-ODJha3eu9KSBop5RPyR/exec';
+const cfg={url:()=>LS.g('wl_url')||DEFAULT_URL,c1:()=>LS.g('wl_c1','청1호'),c2:()=>LS.g('wl_c2','청1병'),wk:()=>LS.g('wl_wk','').split(',').map(s=>s.trim()).filter(Boolean)};
+let items=[],busy=false,uid=0;
+
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)}
+function setTab(k){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='sec'+k))}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+$('btnTheme').onclick=()=>{const d=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=d;LS.s('wl_theme',d)};
+if(LS.g('wl_theme'))document.documentElement.dataset.theme=LS.g('wl_theme');
+
+async function api(body){
+  if(!cfg.url())throw new Error('기준정보 탭에서 웹앱 URL을 먼저 입력하세요.');
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),120000);
+  try{
+    const r=await fetch(cfg.url(),{method:'POST',body:JSON.stringify(body),signal:ac.signal});
+    const t=await r.text();let j;
+    try{j=JSON.parse(t)}catch(e){throw new Error('서버 응답이 올바르지 않습니다. 웹앱 URL과 배포 설정(액세스: 모든 사용자)을 확인하세요.')}
+    if(!j.ok)throw new Error(j.error||'서버 오류');return j.data;
+  }catch(e){
+    if(e.name==='AbortError')throw new Error('시간이 너무 오래 걸립니다. 잠시 후 다시 시도하세요.');
+    if(e instanceof TypeError)throw new Error('인터넷 연결 또는 웹앱 URL을 확인하세요.');
+    throw e;
+  }finally{clearTimeout(tm)}
+}
+function toJpeg(src,rot=0,max=1800){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),w=Math.round(im.width*s),h=Math.round(im.height*s),c=document.createElement('canvas');
+  if(rot%180){c.width=h;c.height=w}else{c.width=w;c.height=h}const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(rot*Math.PI/180);x.drawImage(im,-w/2,-h/2,w,h);res(c.toDataURL('image/jpeg',.88))};im.onerror=()=>rej(new Error('사진을 불러오지 못했습니다.'));im.src=src})}
+
+/* 사진 추가 */
+async function addFiles(files){
+  if(!M().ready)return toast('이 업무는 아직 양식이 등록되지 않았습니다.');
+  for(const f of files){if(!f.type.startsWith('image/'))continue;
+    try{const u=URL.createObjectURL(f),d=await toJpeg(u);URL.revokeObjectURL(u);items.push({id:++uid,mod:mod,url:d,state:'wait',date:'',rows:[],msg:''})}catch(e){toast(e.message)}}
+  render();runQueue();
+}
+$('btnCam').onclick=()=>$('fCam').click();$('btnPick').onclick=()=>$('fPick').click();
+[$('fCam'),$('fPick')].forEach(i=>i.onchange=()=>{addFiles([...i.files]);i.value=''});
+document.addEventListener('paste',e=>addFiles([...(e.clipboardData?.files||[])]));
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('drop',e=>{e.preventDefault();addFiles([...e.dataTransfer.files])});
+
+/* ===== 양식(업무) 등록: 새 양식은 이 목록에 한 덩어리만 추가하면 상단 버튼이 생깁니다 =====
+   fields: 확인 화면에 보일 칸 (t: sel 선택 / area 긴 글 / chk 체크 / 생략 시 한 줄 글)
+   head: 장부 조회 표 제목 · blank: 빈 행 · norm: 서버가 읽어 준 행을 화면 형식으로 · out: 저장 시 서버로 보낼 형식
+   keep: 저장 대상 행 조건 · alt: 행 색 구분 조건 */
+const MODULES={
+ worklog:{ready:true,name:'작업일지',
+  eyebrow:'시설보수 · 수기 작업일지 사진 · 폰으로 촬영 / 구글시트 자동 입력',
+  title:'작업일지 사진 → 민원처리대장',
+  sub:'손으로 쓴 「하자 및 시설보수 작업일지」를 찍으면 AI가 읽어 월별 탭에 옮겨 적습니다',
+  fields:[{k:'sec',l:'구역',t:'sel',o:['청원관사','병영시설']},{k:'place',l:'장소/시설명'},{k:'worker',l:'작업자',wk:1},{k:'work',l:'작업내용 및 처리결과',t:'area',req:1},{k:'done',l:'완료',t:'chk'}],
+  head:['접수일','구분','동호수','민원내용','작업자','결과'],
+  blank:()=>({sec:'청원관사',place:'',work:'',worker:'',done:true,ok:false,unsure:[]}),
+  norm:r=>({sec:r.section==='병영시설'?'병영시설':'청원관사',place:r.place||'',work:r.work||'',worker:r.worker||'',done:r.done!==false,ok:false,unsure:r.unsure||[]}),
+  out:r=>({section:r.sec,place:r.place,work:r.work,worker:r.worker,done:r.done}),
+  keep:r=>r.work.trim(),alt:r=>r.sec==='병영시설'},
+ vehicle:{ready:false,name:'차량일지',
+  eyebrow:'차량 · 수기 운행일지 사진 · 폰으로 촬영 / 구글시트 자동 입력',
+  title:'차량일지 사진 → 구글시트',
+  sub:'차량일지 양식과 시트가 등록되면 사용할 수 있습니다'}
+};
+let mod=MODULES[LS.g('wl_mod')]?LS.g('wl_mod'):'worklog';
+const M=()=>MODULES[mod];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const badWk=w=>{const L=cfg.wk();return L.length&&w&&w.split(/[,\s]+/).filter(Boolean).some(x=>!L.includes(x))};
+
+async function runQueue(){
+  if(busy)return;busy=true;
+  for(;;){const it=items.find(x=>x.state==='wait');if(!it)break;
+    const m=MODULES[it.mod];it.state='run';render();
+    try{const d=await api({action:'extract',form:it.mod,image:it.url.split(',')[1],mime:'image/jpeg',hints:{workers:cfg.wk()}});
+      it.date=d.date||'';it.rows=(d.rows||[]).map(m.norm);
+      if(!it.rows.length)it.rows.push(m.blank());it.state='review';it.msg=''}
+    catch(e){it.state='err';it.msg=e.message}
+    render()}
+  busy=false;
+}
+
+function fld(f,r){const v=r[f.k]??'',u=(r.unsure||[]).includes(f.k),L=f.l+(u?' ⚠ AI가 확신하지 못함':'');
+  if(f.t==='chk')return '';
+  if(f.t==='sel')return `<div><label>${L}</label><select data-f="${f.k}">${f.o.map(o=>`<option${v===o?' selected':''}>${o}</option>`).join('')}</select></div>`;
+  if(f.t==='area')return `<div style="flex:3;min-width:100%"><label>${L}</label><textarea data-f="${f.k}" class="${v&&!u?'':'miss'}">${esc(v)}</textarea></div>`;
+  return `<div><label>${L}</label><input type="text" data-f="${f.k}" value="${esc(v)}" class="${(f.req&&!v)||u||(f.wk&&badWk(v))?'miss':''}"></div>`}
+
+function gate(it){const m=MODULES[it.mod],rs=it.rows.filter(m.keep),okn=rs.filter(r=>r.ok).length;return{n:rs.length,okn,ok:rs.length>0&&okn===rs.length&&!!it.dok}}
+function card(it,m){
+  const B={wait:['대기','run'],run:['읽는 중...','run'],review:['확인 필요',''],saved:['저장됨','ok'],err:['오류','err']}[it.state];
+  const ck=m.fields.find(f=>f.t==='chk');
+  const body=it.state==='review'?`<p class="hint" style="margin:0 0 8px">사진과 한 행씩 비교해 <b>맞음 · 확인</b>을 눌러야 저장할 수 있습니다. 노란 칸·⚠ 표시는 특히 잘 보세요. 고친 행은 다시 확인해야 합니다.</p><div class="grid" style="max-width:420px;align-items:end"><div><label>일자</label><input type="text" data-f="date" value="${esc(it.date)}" class="${it.date?'':'miss'}" placeholder="2026-12-17"></div><label style="display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--ink);margin:0 0 10px"><input type="checkbox" data-a="dok"${it.dok?' checked':''}>일자 확인</label></div>`+
+    it.rows.map((r,i)=>`<div class="ent ${m.alt&&m.alt(r)?'b':''}${r.ok?' cf':''}" data-i="${i}"><div class="r">${m.fields.map(f=>fld(f,r)).join('')}</div>
+      <div class="bar">${ck?`<label style="display:flex;gap:6px;align-items:center;margin:0;font-size:13.5px;color:var(--ink)"><input type="checkbox" data-f="${ck.k}"${r[ck.k]?' checked':''}>${ck.l}</label>`:''}<span class="sp"></span><button class="btn sm${r.ok?' pri2':''}" data-a="cf">${r.ok?'✔ 확인함':'맞음 · 확인'}</button><button class="btn sm danger" data-a="delrow">행 삭제</button></div></div>`).join('')+
+    `<div class="bar"><button class="btn sm" data-a="addrow">＋ 행 추가</button><span class="sp"></span><button class="btn" data-a="rot">↻ 회전 후 다시 읽기</button></div><div class="bar"><span class="sum"></span><span class="sp"></span><button class="btn" data-a="all">전체 맞음</button><button class="btn pri" data-a="save"${gate(it).ok?'':' disabled'}>확인 후 시트에 저장</button></div>`
+    :it.state==='err'?`<p style="color:var(--brick)">${esc(it.msg)}</p><div class="bar"><button class="btn" data-a="retry">다시 읽기</button></div>`
+    :it.state==='saved'?`<p style="color:var(--moss)">${esc(it.msg)}</p>`:`<p class="hint">잠시만 기다려 주세요. 10~30초 걸립니다.</p>`;
+  return `<div class="card photo" data-id="${it.id}"><div><img class="thumb" src="${it.url}" data-a="zoom" alt="일지 사진"></div>
+    <div><div class="bar" style="margin:0 0 8px"><span class="badge ${B[1]}">${B[0]}</span><span class="sp"></span><button class="btn sm" data-a="del">목록에서 삭제</button></div>${body}</div></div>`}
+
+function render(){
+  const m=M(),mine=items.filter(x=>x.mod===mod),n=mine.length,rv=mine.filter(x=>x.state==='review').length,sv=mine.filter(x=>x.state==='saved').length,run=mine.some(x=>x.state==='run'||x.state==='wait');
+  const st=[['촬영',n?2:1],['인식',run?1:(n?2:0)],['확인',rv?1:(n&&!run?2:0)],['저장',n&&sv===n?2:0]];
+  $('steps').innerHTML=m.ready?st.map((s,i)=>`<div class="step ${s[1]===2?'done':s[1]===1?'now':''}"><b>${i+1}</b>${s[0]}</div>`).join(''):'';
+  $('cntW').hidden=!rv;$('cntW').textContent=rv;$('cardAdd').hidden=!m.ready;
+  $('list').innerHTML=m.ready?mine.map(it=>card(it,m)).join(''):`<div class="card"><h2>${m.name} 양식 준비 중</h2><p class="hint">양식 사진과 입력할 구글시트가 등록되면 이 버튼에서 바로 사용할 수 있습니다.</p></div>`;
+  $('hEye').textContent=m.eyebrow;$('hTit').textContent=m.title;$('hSub').textContent=m.sub;
+  $('modebar').innerHTML=Object.entries(MODULES).map(([k,x])=>{const c=items.filter(i=>i.mod===k&&i.state==='review').length;return `<button type="button" role="tab" data-m="${k}" class="${k===mod?'active':''}">${x.name}${c?`<span class="cnt">${c}</span>`:''}</button>`}).join('');
+}
+$('modebar').onclick=e=>{const b=e.target.closest('button');if(!b)return;mod=b.dataset.m;LS.s('wl_mod',mod);$('lt').innerHTML='';render()};
+
+const find=el=>items.find(x=>x.id==el.closest('[data-id]').dataset.id);
+function refresh(el){const c=el.closest('[data-id]'),it=find(c),g=gate(it);c.querySelector('.sum').textContent='확인 '+g.okn+'/'+g.n+'행'+(it.dok?'':' · 일자 미확인');c.querySelector('[data-a=save]').disabled=!g.ok}
+$('list').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;const it=find(e.target),m=MODULES[it.mod],en=e.target.closest('.ent');
+  if(en){const r=it.rows[en.dataset.i];r[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;r.unsure=(r.unsure||[]).filter(k=>k!==f);
+    if(r.ok){r.ok=false;en.classList.remove('cf');const b=en.querySelector('[data-a=cf]');b.textContent='맞음 · 확인';b.classList.remove('pri2')}
+    en.classList.toggle('b',!!(m.alt&&m.alt(r)))}
+  else{it[f]=e.target.value;if(it.dok){it.dok=false;e.target.closest('.grid').querySelector('[data-a=dok]').checked=false}}
+  e.target.classList.remove('miss');refresh(e.target)});
+$('list').addEventListener('click',async e=>{const a=e.target.dataset.a;if(!a)return;const it=find(e.target),m=MODULES[it.mod],en=e.target.closest('.ent');
+  if(a==='zoom'){$('zimg').src=it.url;$('zimg').style.width='100%';$('dz').showModal()}
+  else if(a==='del'){if(it.state==='review'&&!confirm('저장하지 않은 내용이 사라집니다. 삭제할까요?'))return;items=items.filter(x=>x!==it);render()}
+  else if(a==='addrow'){it.rows.push(m.blank());render()}
+  else if(a==='delrow'){it.rows.splice(en.dataset.i,1);render()}
+  else if(a==='retry'){it.state='wait';render();runQueue()}
+  else if(a==='rot'){it.url=await toJpeg(it.url,90);it.state='wait';render();runQueue()}
+  else if(a==='cf'){const r=it.rows[en.dataset.i];r.ok=!r.ok;en.classList.toggle('cf',r.ok);e.target.textContent=r.ok?'✔ 확인함':'맞음 · 확인';e.target.classList.toggle('pri2',r.ok);refresh(e.target)}
+  else if(a==='dok'){it.dok=e.target.checked;refresh(e.target)}
+  else if(a==='all'){if(!confirm('모든 행과 일자를 사진과 대조했습니까?'))return;it.dok=true;it.rows.forEach(r=>r.ok=true);render()}
+  else if(a==='save'){
+    if(!gate(it).ok)return toast('모든 행과 일자를 확인해 주세요.');
+    const rows=it.rows.filter(m.keep).map(m.out);
+    if(!rows.length)return toast('저장할 내용이 없습니다.');
+    const dm=/^(\d{4})\D+(\d{1,2})\D+(\d{1,2})\D*$/.exec(it.date.trim());
+    if(!dm)return toast('일자를 2026-12-17 형식으로 입력하세요.');
+    const ds=dm[1]+'-'+dm[2].padStart(2,'0')+'-'+dm[3].padStart(2,'0');
+    if(Math.abs(new Date(ds)-new Date())>40*864e5&&!confirm(ds+' 일자가 오늘과 많이 다릅니다. 맞습니까?'))return;
+    e.target.disabled=true;
+    try{const msg=await api({action:'save',form:it.mod,data:{date:ds,rows,codes:{gwansa:cfg.c1(),byeong:cfg.c2()}}});it.state='saved';it.msg=msg;toast(msg)}
+    catch(er){toast(er.message);e.target.disabled=false}
+    render()}});
+$('zi').onclick=()=>{const i=$('zimg');i.style.width=(parseInt(i.style.width)+50)+'%'};
+$('zo').onclick=()=>{const i=$('zimg');i.style.width=Math.max(50,parseInt(i.style.width)-50)+'%'};
+$('zc').onclick=()=>$('dz').close();
+
+/* 장부 조회 */
+{const n=new Date();$('lm').value=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')}
+$('btnLoad').onclick=async()=>{const m=M();if(!m.ready)return toast('이 업무는 아직 양식이 등록되지 않았습니다.');
+  try{const rows=await api({action:'list',form:mod,tab:$('lm').value.replace('-','')});
+    $('lt').innerHTML='<tr>'+m.head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('');
+    if(!rows.length)toast('표시할 내용이 없습니다.')}catch(e){toast(e.message)}};
+
+/* 기준정보 */
+function loadK(){$('kUrl').value=cfg.url();$('kC1').value=cfg.c1();$('kC2').value=cfg.c2();$('kWk').value=LS.g('wl_wk')}
+$('btnSaveK').onclick=()=>{LS.s('wl_url',$('kUrl').value.trim());LS.s('wl_c1',$('kC1').value.trim()||'청1호');LS.s('wl_c2',$('kC2').value.trim()||'청1병');LS.s('wl_wk',$('kWk').value);toast('저장했습니다.');render()};
+$('btnTest').onclick=async()=>{$('btnSaveK').click();$('kMsg').textContent='확인 중...';try{await api({action:'ping'});$('kMsg').textContent='✔ 연결되었습니다.'}catch(e){$('kMsg').textContent='✖ '+e.message}};
+window.addEventListener('beforeunload',e=>{if(items.some(x=>x.state==='review')){e.preventDefault();e.returnValue=''}});
+loadK();render();if(!cfg.url()){setTab('K');toast('먼저 웹앱 URL을 입력하세요.')}
+</script>
+</body>
+</html>
